@@ -1,0 +1,183 @@
+/* App.module.css */
+
+/* ── Layout da Página ─────────────────────────────────────────────────────── */
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cor-fundo);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 24px 64px;
+}
+
+/* ── Grid de 2 colunas (principal + lateral) ──────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .colunaLateral {
+    order: 2;
+  }
+
+  .colunaPrincipal {
+    order: 1;
+  }
+}
+
+/* ── Coluna Principal ──────────────────────────────────────────────────────── */
+.colunaPrincipal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeUp 400ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Badge "ao vivo" */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-acento);
+  background: var(--cor-acento-dim);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  border-radius: var(--raio-pill);
+  padding: 4px 10px;
+  width: fit-content;
+}
+
+.pergunta {
+  font-family: var(--fonte-serif);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.3;
+  color: var(--cor-texto);
+  letter-spacing: -0.02em;
+}
+
+.subtexto {
+  font-size: 13px;
+  color: var(--cor-texto-suave);
+  line-height: 1.5;
+}
+
+/* ── Lista de Opções ──────────────────────────────────────────────────────── */
+.listaOpcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Alerta de erro ──────────────────────────────────────────────────────── */
+.alerta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+  background: var(--cor-erro-dim);
+  border: 1px solid rgba(255, 68, 85, 0.25);
+  color: var(--cor-erro);
+  font-size: 13px;
+  animation: fadeIn 200ms ease-out;
+}
+
+/* ── Rodapé com total ─────────────────────────────────────────────────────── */
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda-suave);
+  background: var(--cor-superficie);
+  animation: fadeUp 500ms 350ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.totalLabel {
+  font-size: 12px;
+  color: var(--cor-texto-mudo);
+  font-family: var(--fonte-mono);
+  letter-spacing: 0.02em;
+}
+
+.totalNumero {
+  font-family: var(--fonte-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cor-texto);
+  letter-spacing: -0.03em;
+  transition: color var(--transicao);
+}
+
+/* ── Estados de carregamento / erro ─────────────────────────────────────────── */
+.centralizador {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-fundo);
+}
+
+.carregando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--cor-texto-mudo);
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--cor-acento);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.erroConexao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-texto-mudo);
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.erroConexao p {
+  color: var(--cor-texto-suave);
+  font-size: 15px;
+}

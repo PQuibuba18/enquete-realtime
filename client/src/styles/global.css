@@ -1,0 +1,142 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   global.css — Sistema de Design: Dark Mode sofisticado estilo Linear/Vercel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap");
+
+/* ── Tokens de Design ───────────────────────────────────────────────────────── */
+:root {
+  /* Paleta — Cinza escuro com acento verde-elétrico */
+  --cor-fundo: #0a0a0b;
+  --cor-superficie: #111113;
+  --cor-superficie-alt: #18181b;
+  --cor-borda: #27272a;
+  --cor-borda-suave: #1c1c1f;
+
+  --cor-texto: #fafafa;
+  --cor-texto-suave: #a1a1aa;
+  --cor-texto-mudo: #52525b;
+
+  --cor-acento: #00e5a0;
+  --cor-acento-hover: #00ffa8;
+  --cor-acento-dim: rgba(0, 229, 160, 0.12);
+  --cor-acento-glow: rgba(0, 229, 160, 0.25);
+
+  --cor-erro: #ff4455;
+  --cor-erro-dim: rgba(255, 68, 85, 0.1);
+
+  /* Tipografia */
+  --fonte-sans: "Geist", system-ui, sans-serif;
+  --fonte-serif: "Instrument Serif", Georgia, serif;
+  --fonte-mono: "DM Mono", monospace;
+
+  /* Espaçamentos */
+  --raio: 10px;
+  --raio-lg: 16px;
+  --raio-pill: 999px;
+
+  /* Sombras */
+  --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-md: 0 4px 16px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --sombra-acento: 0 0 20px var(--cor-acento-glow);
+
+  /* Transições */
+  --transicao: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transicao-bounce: 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--fonte-sans);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 15px;
+
+  /* Textura sutil de ruído no fundo */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Scrollbar Customizada ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cor-borda);
+  border-radius: var(--raio-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-texto-mudo);
+}
+
+/* ── Animações Globais ──────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes barra-cresce {
+  from { width: 0%; }
+}
+
+@keyframes voto-recebido {
+  0% { box-shadow: 0 0 0 0 var(--cor-acento-glow); }
+  50% { box-shadow: 0 0 0 6px var(--cor-acento-glow); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}

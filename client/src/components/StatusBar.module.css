@@ -1,0 +1,78 @@
+/* StatusBar.module.css */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--cor-borda-suave);
+  background: rgba(10, 10, 11, 0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto);
+  letter-spacing: -0.02em;
+}
+
+.logoIcone {
+  width: 20px;
+  height: 20px;
+  color: var(--cor-acento);
+}
+
+.indicadores {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--raio-pill);
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--cor-texto-suave);
+  letter-spacing: 0.02em;
+}
+
+.pontinho {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-texto-mudo);
+  flex-shrink: 0;
+}
+
+.pontinho.online {
+  background: var(--cor-acento);
+  position: relative;
+}
+
+.pontinho.online::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cor-acento);
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.chipOnline {
+  border-color: var(--cor-acento-dim);
+  color: var(--cor-acento);
+}
